@@ -1,0 +1,130 @@
+.activity-status-bar {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(680px, 90vw);
+  height: 38px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 10;
+  border-radius: var(--radius-panel);
+  box-shadow: 0 4px 16px rgba(20, 21, 31, 0.25);
+  gap: 16px;
+}
+
+.status-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.activity-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 1px;
+  background: var(--text-muted);
+}
+
+/* Quiet indicators (PSD Section 3.2) */
+.activity-indicator.status-normal { background: var(--text-muted); }
+.activity-indicator.status-ai-active { background: var(--text-secondary); }
+.activity-indicator.status-executing { background: var(--text-primary); }
+.activity-indicator.status-degraded { background: var(--text-secondary); }
+.activity-indicator.status-fault { background: var(--text-primary); }
+
+.system-status-text {
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+/* 1.5px Topological Telemetry Line (PSD Section 6.2 & 9.2) */
+.telemetry-line-track {
+  flex: 1;
+  height: 2px;
+  background: var(--structural-dark);
+  border-radius: 1px;
+  position: relative;
+  overflow: hidden;
+}
+
+.telemetry-stream-pulse {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 1px;
+  transition: background 0.4s ease;
+}
+
+.stream-normal {
+  width: 60px;
+  background: rgba(243, 240, 232, 0.3);
+  animation: telemetry-slide 5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.stream-ai-active {
+  width: 80px;
+  background: rgba(243, 240, 232, 0.5);
+  animation: telemetry-slide 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.stream-executing {
+  width: 90px;
+  background: var(--text-primary);
+  animation: telemetry-slide 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.stream-degraded {
+  width: 50px;
+  background: rgba(243, 240, 232, 0.4);
+  animation: telemetry-slide 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.stream-fault {
+  width: 100%;
+  background: var(--text-primary);
+  animation: stream-stutter 1s ease-in-out infinite alternate;
+}
+
+@keyframes telemetry-slide {
+  0% {
+    left: -100px;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+@keyframes stream-stutter {
+  0% { opacity: 0.3; }
+  100% { opacity: 0.8; }
+}
+
+.status-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 10px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.topology-pill {
+  background: var(--structural-dark);
+  padding: 2px 6px;
+  border-radius: var(--radius-control);
+  color: var(--text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stream-normal,
+  .stream-ai-active,
+  .stream-executing,
+  .stream-degraded,
+  .stream-fault {
+    animation: none !important;
+  }
+}

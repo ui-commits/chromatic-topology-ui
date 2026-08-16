@@ -1,0 +1,97 @@
+:root {
+  /* OKLCH Bounded Mid-Luminance Base Model */
+  --canvas-l: 0.58;
+  --canvas-c: 0.07;
+  --canvas-h: 275;
+
+  /* Reference hex neutrals (and OKLCH equivalents) */
+  --canvas-base: #62658b;
+  --surface-raised: #707397;
+  --surface-recessed: #565a7c;
+  --text-primary: #f3f0e8;
+  --text-secondary: #d0ced8;
+  --text-muted: #9b9eb8;
+  --structural-dark: #292b3d;
+  --border-subtle: #3f425b;
+
+  /* High-Chroma Semantic State Colors (used sparingly) */
+  --state-active: #53d769;
+  --state-processing: #4ea8de;
+  --state-success: #38b000;
+  --state-warning: #fca311;
+  --state-fault: #e63946;
+  --state-ai: #b5179e;
+  --state-inactive: #7c7f9d;
+
+  /* Strict Near-Square Radii Tokens (<= 4px) */
+  --radius-control: 2px;
+  --radius-panel: 3px;
+  --radius-major: 4px;
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+  /* Ring Layout */
+  --ring-radius: 200px;
+}
+
+/* Reset and Base Styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  background-color: var(--canvas-base);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Strict Typography Enforcement */
+.text-mono {
+  font-family: var(--font-mono);
+  font-feature-settings: "tnum" 1;
+}
+
+.text-sans {
+  font-family: var(--font-sans);
+}
+
+/* Protected Surface Utility */
+.protected-surface {
+  background-color: var(--surface-recessed);
+  color: var(--text-primary);
+  border: 1px solid var(--structural-dark);
+  border-radius: var(--radius-panel);
+}
+
+.protected-surface-raised {
+  background-color: var(--surface-raised);
+  color: var(--text-primary);
+  border: 1px solid var(--structural-dark);
+  border-radius: var(--radius-panel);
+  box-shadow: 0 4px 12px rgba(20, 21, 31, 0.25);
+}
+
+/* Focus Ring Baseline */
+:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+}
